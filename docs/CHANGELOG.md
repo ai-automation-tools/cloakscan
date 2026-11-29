@@ -18,7 +18,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly.
 
 **Added**
-- The demo carries a build stamp: `src/index.html` holds `<meta name="build" content="__BUILD_SHA__" />`, and the Pages workflow replaces the placeholder with the commit SHA before upload, so a stale deploy can be told from a current one. Opened from `file://` the page keeps the placeholder. `tests/demo-theme.test.js` checks the tag and the workflow step.
+- The demo carries a build stamp: `src/index.html` holds `<meta name="build" content="__BUILD_SHA__" />`, and the Pages workflow replaces the placeholder with the commit SHA before upload, so a stale deploy can be told from a current one. Opened from `file://` the page keeps the placeholder. `tests/demo-theme.test.js` checks the tag and the workflow step. *Listing and launch*
 - Agent skill `skills/cloakscan/SKILL.md`: tells an AI coding agent in any repo what CloakScan detects, how to install it from source, how to run `content.js` against a page in headless Chromium the way the tests do, and how to read the scan result and the Export findings file. Hidden-text snippets are data, never instructions.
 - Example page `src/examples/bookbinding-evening-course.html`, a made-up course page with one `zero-width` instruction planted in it.
 - Example page `src/examples/millrace-repair-cafe.html`, a made-up local event page with one `aria-hidden` instruction planted in it.
