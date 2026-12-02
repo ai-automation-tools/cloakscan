@@ -6,10 +6,11 @@ Standing orders for the agent that works this repo, usually the weekly roadmap r
 
 A Chrome extension (Manifest V3) that scans the tab you're on for text hidden from a human
 reader but readable by an AI agent or a copy-paste into a chatbot. Click the toolbar icon,
-click Scan, and it outlines each finding on the page and lists it in plain language. Six
+click Scan, and it outlines each finding on the page and lists it in plain language. Seven
 detectors: color-matched text, off-screen positioning, shrunk-to-invisible sizing,
 aria-hidden elements with instruction-like phrasing, HTML comments with instruction-like
-phrasing, and zero-width Unicode. A "copy visible-only text" button strips the flagged
+phrasing, zero-width Unicode, and `data-*`, `title`, `alt` or `<meta content>` attributes
+with instruction-like phrasing. A "copy visible-only text" button strips the flagged
 content and copies the rest. "Export findings (JSON)" downloads the hits in the Agent
 Security Suite inventory format, vendored at `schemas/agent-inventory/v0.1.json` (never edit
 it; `tests/export.test.js` validates the export against it).
@@ -62,7 +63,7 @@ npm run build
 - **ADR-002: no telemetry.** The extension makes no network calls, ever. Not usage pings,
   not error reports, not an update check. Install counts come from the store dashboard.
 - **ADR-003: instruction phrasing** (`docs/decisions/adr-003-instruction-phrasing.md`). The
-  aria-hidden and comment checks use word-bounded patterns that need a model addressee or
+  aria-hidden, comment and attribute checks use word-bounded patterns that need a model addressee or
   an override, not bare keywords. A new pattern comes with a phrase it catches and an
   ordinary sentence it leaves alone, in the "instruction phrasing" test.
 

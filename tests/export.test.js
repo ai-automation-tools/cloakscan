@@ -12,7 +12,9 @@ const contentScript = readFileSync("src/extension/content.js", "utf8");
 const popupScript = readFileSync("src/extension/popup.js", "utf8");
 const fixtureUrl = pathToFileURL("tests/fixtures/hidden-text.html").href;
 const demoUrl = pathToFileURL("src/index.html").href;
+// The demo's sample scan predates the attribute check and still carries six findings.
 const SIX = ["aria-hidden", "color-match", "html-comment", "offscreen", "zero-size", "zero-width"];
+const SEVEN = ["aria-hidden", "attribute", "color-match", "html-comment", "offscreen", "zero-size", "zero-width"];
 
 // ponytail: a JSON Schema 2020-12 subset, just the keywords this schema uses. Any other keyword
 // throws, so a schema bump can't pass silently; swap in a full validator if the schema outgrows it.
@@ -110,7 +112,7 @@ test("a fixture scan exports as a valid inventory, one finding per hit", async (
 
   assert.deepEqual(validate(doc), []);
   assert.deepEqual(doc.identities, []);
-  assert.deepEqual(doc.findings.map((f) => f.ruleId.replace("cloakscan/", "")).sort(), SIX);
+  assert.deepEqual(doc.findings.map((f) => f.ruleId.replace("cloakscan/", "")).sort(), SEVEN);
   for (const [i, f] of doc.findings.entries()) {
     assert.ok(f.ruleId.startsWith("cloakscan/"));
     assert.equal(f.identityId, fixtureUrl);

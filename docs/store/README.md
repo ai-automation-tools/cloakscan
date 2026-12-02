@@ -55,6 +55,7 @@ What it looks for:
 - Hidden from screen readers: aria-hidden text addressed to an AI model or trying to override one
 - HTML comments addressed to an AI model or trying to override one
 - Zero-width characters tucked inside ordinary text
+- Attributes a reader never sees (data-*, title, alt, meta tags) carrying text addressed to an AI model
 
 "Copy visible-only text" copies the page with every flagged part removed, so what you paste into a chatbot is only what you actually saw. "Export findings (JSON)" saves the findings to a file on your device.
 

@@ -72,3 +72,5 @@ catching them has to update the test and this note on purpose.
   on wording.
 - Adding a pattern means adding a phrase it catches to the test, and an ordinary sentence
   it must leave alone.
+- Since 2026-12-01 the attribute check (`data-*`, `title`, `alt`, `<meta content>`) uses the
+  same patterns, so a pattern change moves all three phrasing checks.

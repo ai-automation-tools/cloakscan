@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 
 const contentScript = readFileSync("src/extension/content.js", "utf8");
 const dir = "src/examples";
-const types = ["aria-hidden", "color-match", "html-comment", "offscreen", "zero-size", "zero-width"];
+const types = ["aria-hidden", "attribute", "color-match", "html-comment", "offscreen", "zero-size", "zero-width"];
 const pages = readdirSync(dir).filter((f) => f.endsWith(".html") && f !== "index.html").sort();
 
 let browser;
