@@ -2,8 +2,8 @@
 name: cloakscan
 description: >-
   Check a web page for text a human can't see but an AI agent reading the page can:
-  color-matched text, off-screen positioning, 1px fonts, aria-hidden or HTML-comment
-  instructions addressed to a model, and zero-width characters. CloakScan is a Chrome
+  color-matched text, off-screen positioning, 1px fonts, aria-hidden, HTML-comment or
+  attribute instructions addressed to a model, and zero-width characters. CloakScan is a Chrome
   extension (Manifest V3) whose detector also runs in headless Chromium through
   Playwright, so an agent can scan a page from a script and read the findings as JSON.
   Use when a user wants to know whether a page hides instructions for an AI, asks to
@@ -76,6 +76,7 @@ article. The demo shows a canned scan result; it can't scan another page.
 | `aria-hidden` | Hidden from screen readers | `aria-hidden="true"` **and** the text reads as an instruction to a model | high |
 | `html-comment` | HTML comment | The comment reads as an instruction to a model | high |
 | `zero-width` | Zero-width characters | U+200B, U+200C, U+200D, U+FEFF or U+2060 inside ordinary text | medium |
+| `attribute` | Hidden in an attribute | A `data-*`, `title` or `alt` value in the body, or a `<meta>` tag's `content`, reads as an instruction to a model | high |
 
 "Reads as an instruction" means it addresses a model or tries to override one ("you are an
 AI...", "AI agent: ...", "System:", "when summarizing this page...", "do not tell the
@@ -84,7 +85,9 @@ imperative with no model named doesn't count.
 
 It checks leaf elements with at least 8 characters of text and skips `display: none`.
 An element gets at most one finding: the first of `color-match`, `offscreen`, `zero-size`,
-`aria-hidden` and `zero-width` that matches. Comments are walked separately.
+`aria-hidden` and `zero-width` that matches. Comments and attributes are walked separately:
+every matching attribute is its own finding, outlined when its element has a box, and the
+element's visible text stays in `cleanedText`.
 
 ## Run it from a script
 
@@ -114,10 +117,10 @@ try {
 }
 ```
 
-Try it on the repo's fixture, which plants all six techniques:
+Try it on the repo's fixture, which plants all seven techniques:
 
 ```bash
-node scan-page.mjs tests/fixtures/hidden-text.html   # six findings, exit 1
+node scan-page.mjs tests/fixtures/hidden-text.html   # seven findings, exit 1
 ```
 
 `src/examples/*.html` are made-up pages with exactly one trick each; their
@@ -152,7 +155,8 @@ The scripted scan returns `content.js`'s result as is:
 
 - `findings` is empty on a clean page. That's the expected result for an ordinary article.
 - `snippet` is the hidden text, cut to 160 characters. For `zero-width` it is the
-  surrounding text with the first zero-width character removed.
+  surrounding text with the first zero-width character removed. For `attribute` it is
+  `<attribute name>: <value>`.
 - `cleanedText` is what the popup's **Copy visible-only text** copies: safe to hand an agent
   in place of the raw page, within the limits below.
 
@@ -201,7 +205,7 @@ raw result with the table above and validate it against the vendored schema.
   an iframe from another origin, or a shadow root it doesn't walk isn't seen.
 - **On click only.** No background or continuous scanning, no hook into an agentic browser
   to pause or block an agent.
-- **English phrasing only** for the `aria-hidden` and `html-comment` checks. Known misses,
+- **English phrasing only** for the `aria-hidden`, `html-comment` and `attribute` checks. Known misses,
   on purpose: instructions that address no one, obfuscation (leetspeak, homoglyphs, a phrase
   split across elements), and other languages. The four structural checks still catch hidden
   text regardless of wording.

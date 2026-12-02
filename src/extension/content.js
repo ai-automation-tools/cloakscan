@@ -127,9 +127,25 @@
     }
   }
 
+  // Attribute values a reader never sees: data-*, title and alt in the body, and <meta content>.
+  // Same phrasing test as the aria-hidden and comment checks (ADR-003).
+  document.querySelectorAll("body *, meta[content]").forEach((el) => {
+    for (const { name, value } of el.attributes) {
+      const isMeta = el.tagName === "META" && name === "content";
+      if (!isMeta && !/^(data-|title$|alt$)/.test(name)) continue;
+      if (name.startsWith(`data-${CSS_PREFIX}`) || !readsAsInstruction(value)) continue;
+      const snippet = `${name}: ${value.trim()}`;
+      const rect = el.getBoundingClientRect();
+      findings.push(rect.width || rect.height
+        ? flag(el, "attribute", "high", snippet)
+        : { type: "attribute", confidence: "high", snippet: snippet.slice(0, 160), el: null });
+    }
+  });
+
   // Build the cleaned text before touching the DOM again — the badges added below
   // would otherwise get walked as ordinary page text and leak into the output.
-  const flaggedEls = new Set(findings.filter((f) => f.el).map((f) => f.el));
+  // An attribute finding's element still shows its own text, so it stays in.
+  const flaggedEls = new Set(findings.filter((f) => f.el && f.type !== "attribute").map((f) => f.el));
   function isInsideFlagged(el) {
     let node = el;
     while (node) {

@@ -9,6 +9,7 @@ const LABELS = {
   "aria-hidden": "Hidden from screen readers",
   "html-comment": "Hidden in an HTML comment",
   "zero-width": "Zero-width characters",
+  attribute: "Hidden in an attribute",
 };
 
 // A scan result as an Agent Security Suite inventory document (schemas/agent-inventory/v0.1.json).

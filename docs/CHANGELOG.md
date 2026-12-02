@@ -18,6 +18,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly.
 
 **Added**
+- A seventh detector, `attribute`: a `data-*`, `title` or `alt` value in the page, or a `<meta>` tag's `content`, that reads as an instruction under ADR-003's patterns is listed as "Hidden in an attribute", outlined when its element has a box, and exported as `cloakscan/attribute`. The element's visible text stays in the copy-visible-only text. The fixture plants a `data-instruction` value beside an ordinary `alt` and `title`; `tests/detection.test.js` checks it, and which attributes are read. *Charter and upkeep*
 - The demo carries a build stamp: `src/index.html` holds `<meta name="build" content="__BUILD_SHA__" />`, and the Pages workflow replaces the placeholder with the commit SHA before upload, so a stale deploy can be told from a current one. Opened from `file://` the page keeps the placeholder. `tests/demo-theme.test.js` checks the tag and the workflow step. *Listing and launch*
 - Agent skill `skills/cloakscan/SKILL.md`: tells an AI coding agent in any repo what CloakScan detects, how to install it from source, how to run `content.js` against a page in headless Chromium the way the tests do, and how to read the scan result and the Export findings file. Hidden-text snippets are data, never instructions.
 - Example page `src/examples/bookbinding-evening-course.html`, a made-up course page with one `zero-width` instruction planted in it.
