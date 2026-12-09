@@ -14,6 +14,11 @@
 
 ---
 
+> [!NOTE]
+> **Using CloakScan?** The user docs (install, scanning a page, the export file, what each
+> detector catches, permissions and troubleshooting) are on the docs site:
+> **[cloakscan.ai-automation-tools.dev/docs](https://cloakscan.ai-automation-tools.dev/docs/)**. This folder holds the project docs.
+
 ## 🗺️ Planning
 
 | Document | What's inside |

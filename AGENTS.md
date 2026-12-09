@@ -104,12 +104,47 @@ Carried from the spec. If a roadmap item seems to need one of these, stop and fl
 - Commit messages: plain imperative sentences ("Add the fixture detection test"), no
   Conventional Commit prefixes.
 
+## Docs site
+
+The user docs live on the site, not in this repo: <https://cloakscan.ai-automation-tools.dev/docs/>, the `docs/` folder of the
+`cloakscan-site` repo (cloned beside this one as `../cloakscan-site`). One HTML page per
+guide, edited by hand; the sidebar is repeated in every page. This repo keeps the project
+docs: the README, this file, `PRIVACY.md`, `SECURITY.md`, `docs/ROADMAP.md`,
+`docs/CHANGELOG.md`, the spec and build plan, the decisions and the store kit. The README's
+quick start stays here as the developer setup.
+
+**A change needs a docs update** when it adds or changes behavior a user sees (a popup
+button, label, status or error message, an outline, the copied text, the export file); fixes
+a bug a page describes, works around or lists as a limit; adds, removes or retunes a
+detector or a threshold; changes what is stored or a permission; or changes how to build or
+load the extension. Refactors, tests and changes no user can notice need none.
+
+| Page | Covers |
+|:---|:---|
+| [`index.html`](https://cloakscan.ai-automation-tools.dev/docs/) | Introduction and the guide cards |
+| [`install.html`](https://cloakscan.ai-automation-tools.dev/docs/install.html) | The demo, building and loading unpacked, the example pages, updating and removing |
+| [`scan.html`](https://cloakscan.ai-automation-tools.dev/docs/scan.html) | Scan this page, the summary and findings list, the outlines and labels, Copy visible-only text, a reopened popup |
+| [`export.html`](https://cloakscan.ai-automation-tools.dev/docs/export.html) | Export findings (JSON): the file name and every field of the inventory document |
+| [`troubleshooting.html`](https://cloakscan.ai-automation-tools.dev/docs/troubleshooting.html) | Scan failed, a greyed-out Copy button, a forgotten scan, findings with no outline, misses and false positives |
+| [`detectors.html`](https://cloakscan.ai-automation-tools.dev/docs/detectors.html) | The seven checks with their thresholds, rule IDs and confidence, the ADR-003 phrasing in plain words, and what a scan misses |
+| [`privacy.html`](https://cloakscan.ai-automation-tools.dev/docs/privacy.html) | The three permissions, no network calls, and exactly what `chrome.storage.session` keeps |
+| [`responsible-use.html`](https://cloakscan.ai-automation-tools.dev/docs/responsible-use.html) | Pages you read or own, reports only, findings as leads, quoted text as data |
+
+**How:** edit the pages in a worktree of the site repo, on a branch with exactly this PR's
+branch name, as the site's `AGENTS.md` says (a new `h2`/`h3` gets an `id`, `tabindex="-1"`
+and an outline entry; a new page goes in every page's sidebar). Open the site PR and link the
+two PRs both ways; the org PR sweep merges the site PR first. Links to the docs from this
+repo, the popup or the demo go to the page (deep-link a heading's `id`), never to a Markdown
+copy.
+
+**Every PR body has a `Docs site:` line:** the site PR's link, or `no change` and why.
+
 ## What "done" means for a roadmap item
 
 1. The item's own text is true of the code, checked by running it.
 2. `npm run lint`, `npm test` and `npm run build` pass, and new behavior has a test.
 3. Anything the change made untrue is fixed: `README.md`, `src/README.md`, `docs/`, this
-   file.
+   file, and the docs site pages (*Docs site* above).
 4. `docs/CHANGELOG.md` has a line for it under `## Unreleased`, tagged with the roadmap
    phase in italics, in the same commit that flips the box to `- [x]` with a dated note.
 5. It's on a `roadmap/auto-<date>` branch with a PR into `main`. Never push to `main`.
