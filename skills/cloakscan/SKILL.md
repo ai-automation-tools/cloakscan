@@ -57,6 +57,8 @@ npm run build        # copies src/extension/ to dist/extension/ and zips dist/cl
 Then, for the browser: `chrome://extensions`, turn on Developer mode, **Load unpacked**,
 pick `dist/extension/`. Loading the extension is a step the user does in their own Chrome;
 you can't do it for them. The zip is the Chrome Web Store upload package, not an install path.
+In Firefox 140 or newer: `about:debugging#/runtime/this-firefox`, **Load Temporary Add-on**,
+pick `dist/firefox/manifest.json`. Firefox drops it when it quits.
 
 For the scripted scan, also install the browser once:
 
