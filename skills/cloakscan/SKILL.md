@@ -25,7 +25,8 @@ no published binary and no exit codes of its own. You drive it one of two ways:
 - **From a script**, you inject its detector file, `src/extension/content.js`, into a page
   in headless Chromium through Playwright. That is exactly how the repo's own tests run it.
 
-The repo's `README.md` and `src/README.md` are the source of truth if this skill drifts.
+The user docs at https://cloakscan.ai-automation-tools.dev/docs/ (what it detects, scanning, the export file) and the repo's
+`src/README.md` are the source of truth if this skill drifts.
 
 ## Responsible use
 

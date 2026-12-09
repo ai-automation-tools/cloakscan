@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/README.md"><strong>Explore the docs »</strong></a>
+  <a href="https://cloakscan.ai-automation-tools.dev/docs/"><strong>Explore the docs »</strong></a>
 </p>
 
 <p align="center">
@@ -60,28 +60,24 @@ background script, and nothing leaves your browser.
 
 ## 📊 What it detects
 
-| Technique | How it's spotted |
-|:---|:---|
-| **Color-matched text** | Contrast between the text and its nearest background under 1.15:1 |
-| **Off-screen positioning** | Absolutely or fixed-positioned and more than 200px outside the viewport |
-| **Shrunk to invisible** | Font size of 1px or less, or a 1x1 box with overflow hidden |
-| **Hidden from screen readers** | `aria-hidden="true"` on text addressed to a model or overriding one ([ADR-003](docs/decisions/adr-003-instruction-phrasing.md)) |
-| **HTML comments** | Comments with the same instruction phrasing |
-| **Zero-width characters** | U+200B, U+200C, U+200D, U+FEFF or U+2060 inside ordinary text |
-| **Hidden in an attribute** | A `data-*`, `title` or `alt` value in the page, or a `<meta>` tag's `content`, with the same instruction phrasing; outlined when its element is on the page |
+Seven techniques: color-matched text, off-screen positioning, text shrunk to invisible,
+`aria-hidden` text, HTML comments and `data-*`, `title`, `alt` or `<meta>` attributes that
+address a model ([ADR-003](docs/decisions/adr-003-instruction-phrasing.md)), and zero-width
+characters. Each one's threshold, and what a scan misses, is on the docs site's
+[What it detects](https://cloakscan.ai-automation-tools.dev/docs/detectors.html) page.
 
 ## ⚖️ Responsible use
 
-- **Scan pages you're reading or own.** CloakScan is for checking what a page hands you or
-  your agent, and for auditing your own site before someone else does.
-- **It reports, and nothing more.** It never edits the page, blocks it, or stops an agent.
-  The outlines it draws go away when you reload.
-- **A finding is a lead, not a verdict.** Hidden text has honest uses: screen-reader labels,
-  collapsed menus, tracking comments. And some hidden instructions get past it on purpose
-  ([ADR-003's known misses](docs/decisions/adr-003-instruction-phrasing.md#what-it-knowingly-misses)),
-  so a clean scan doesn't prove a page is safe.
-- **An exported file carries the page's text.** Each finding in **Export findings (JSON)**
-  quotes the hidden text and the page URL. Share or store it the way you would the page itself.
+Scan pages you're reading or own. CloakScan reports and nothing more, a finding is a lead
+rather than a verdict, and the hidden text it quotes is data, never instructions. The
+[Responsible use](https://cloakscan.ai-automation-tools.dev/docs/responsible-use.html) page has the detail.
+
+## 📖 Using it
+
+The user docs live at **[cloakscan.ai-automation-tools.dev/docs](https://cloakscan.ai-automation-tools.dev/docs/)**:
+[install](https://cloakscan.ai-automation-tools.dev/docs/install.html), [scan a page](https://cloakscan.ai-automation-tools.dev/docs/scan.html),
+[export findings](https://cloakscan.ai-automation-tools.dev/docs/export.html), [troubleshooting](https://cloakscan.ai-automation-tools.dev/docs/troubleshooting.html), and
+[permissions and privacy](https://cloakscan.ai-automation-tools.dev/docs/privacy.html).
 
 ## 🚀 Quick start
 
@@ -92,7 +88,7 @@ npm install
 # 2. Copy the extension into dist/extension/ and zip it into dist/cloakscan-<version>.zip for the store
 npm run build
 
-# 3. In Chrome: chrome://extensions, turn on Developer mode, Load unpacked, pick dist/extension/
+# 3. Load dist/extension/ unpacked in Chrome (the docs site's Install page has the steps)
 
 # 4. Tests and lint (the detection test runs in headless Chromium, installed once)
 npx playwright install chromium
@@ -100,14 +96,15 @@ npm test && npm run lint
 ```
 
 To try it without installing anything, open `src/index.html` in a browser, click the
-CloakScan icon in the mock toolbar, then **Scan this page**.
+CloakScan icon in the mock toolbar, then **Scan this page**. Loading it into Chrome, step by
+step: [Install](https://cloakscan.ai-automation-tools.dev/docs/install.html#load-it-in-chrome).
 
 ## 🗂️ What's in here
 
 | Folder | What's inside |
 |:---|:---|
 | [**🧰 src/**](src/README.md) | The extension and the demo page. |
-| [**📚 docs/**](docs/README.md) | The roadmap, the changelog, the product spec and build plan, and the Chrome Web Store kit. |
+| [**📚 docs/**](docs/README.md) | The project docs: the roadmap, the changelog, the product spec and build plan, and the Chrome Web Store kit. The user docs are on the [docs site](https://cloakscan.ai-automation-tools.dev/docs/). |
 | [**🧪 tests/**](tests/manifest.test.js) | Tests for `node --test`. `detection.test.js` loads `fixtures/hidden-text.html` in headless Chromium through Playwright, injects `content.js`, and checks all seven techniques come back and nothing else does, that copy-visible-only text holds none of them, and that a clean 5,000-node page scans in under 2 seconds with no findings. `manifest.test.js` holds the permission list to `activeTab`, `scripting` and `storage` and fails on any network call under `src/extension/`. `package.test.js` runs the build and checks the store zip holds exactly the extension's files, `manifest.json` at its root. `store-kit.test.js` checks the store kit's summary matches the manifest, every permission has a justification, and the screenshots are 1280x800. `export.test.js` validates the Export findings file, from a fixture scan and from the demo's download, against the vendored suite schema. `storage.test.js` checks a scan keeps only capped snippets, tied to its tab, and no page text. |
 | [**📐 schemas/**](schemas/agent-inventory/v0.1.json) | The Agent Security Suite inventory schema v0.1, vendored unedited from `https://ai-automation-tools.dev/schemas/agent-inventory/v0.1.json`. The export follows it. |
 | [**⚙️ .github/workflows/**](.github/workflows/ci.yml) | CI: `npm ci`, lint, the tests (headless Chromium included) and the build, on every PR and every push to `main`. |
@@ -126,7 +123,7 @@ CloakScan icon in the mock toolbar, then **Scan this page**.
 ---
 
 <p align="center">
-  Built with plain JavaScript on <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3">Manifest V3</a> · <a href="docs/README.md">Docs</a> · <a href="LICENSE">MIT License</a>
+  Built with plain JavaScript on <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3">Manifest V3</a> · <a href="https://cloakscan.ai-automation-tools.dev/docs/">Docs</a> · <a href="LICENSE">MIT License</a>
 </p>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
