@@ -37,8 +37,9 @@
 ---
 
 > [!WARNING]
-> **Not in the Chrome Web Store yet.** This is the working prototype, loadable unpacked.
-> The detectors are tested against a fixture page in headless Chromium. Try them in the
+> **Not in the Chrome Web Store yet.** This is the working prototype, loadable unpacked in
+> Chrome or as a temporary add-on in Firefox. The detectors are tested against a fixture page
+> in headless Chromium, and through the Firefox build in headless Firefox. Try them in the
 > [live demo](https://cloakscan-demo.ai-automation-tools.dev/). The store package and the
 > [listing kit](docs/store/README.md) are ready; the submission is next on the
 > [roadmap](docs/ROADMAP.md).
@@ -85,13 +86,15 @@ The user docs live at **[cloakscan.ai-automation-tools.dev/docs](https://cloaksc
 # 1. Install dev dependencies (Node 22.13 or newer)
 npm install
 
-# 2. Copy the extension into dist/extension/ and zip it into dist/cloakscan-<version>.zip for the store
+# 2. Copy the extension into dist/extension/ and zip it into dist/cloakscan-<version>.zip for the store;
+#    the same for Firefox in dist/firefox/ and dist/cloakscan-firefox-<version>.zip
 npm run build
 
-# 3. Load dist/extension/ unpacked in Chrome (the docs site's Install page has the steps)
+# 3. Load dist/extension/ unpacked in Chrome, or dist/firefox/ as a temporary add-on in Firefox
+#    (the docs site's Install page has the steps)
 
-# 4. Tests and lint (the detection test runs in headless Chromium, installed once)
-npx playwright install chromium
+# 4. Tests and lint (the tests run in headless Chromium and Firefox, installed once)
+npx playwright install chromium firefox
 npm test && npm run lint
 ```
 
@@ -105,9 +108,9 @@ step: [Install](https://cloakscan.ai-automation-tools.dev/docs/install.html#load
 |:---|:---|
 | [**🧰 src/**](src/README.md) | The extension and the demo page. |
 | [**📚 docs/**](docs/README.md) | The project docs: the roadmap, the changelog, the product spec and build plan, and the Chrome Web Store kit. The user docs are on the [docs site](https://cloakscan.ai-automation-tools.dev/docs/). |
-| [**🧪 tests/**](tests/manifest.test.js) | Tests for `node --test`. `detection.test.js` loads `fixtures/hidden-text.html` in headless Chromium through Playwright, injects `content.js`, and checks all seven techniques come back and nothing else does, that copy-visible-only text holds none of them, and that a clean 5,000-node page scans in under 2 seconds with no findings. `manifest.test.js` holds the permission list to `activeTab`, `scripting` and `storage` and fails on any network call under `src/extension/`. `package.test.js` runs the build and checks the store zip holds exactly the extension's files, `manifest.json` at its root. `store-kit.test.js` checks the store kit's summary matches the manifest, every permission has a justification, and the screenshots are 1280x800. `export.test.js` validates the Export findings file, from a fixture scan and from the demo's download, against the vendored suite schema. `storage.test.js` checks a scan keeps only capped snippets, tied to its tab, and no page text. |
+| [**🧪 tests/**](tests/manifest.test.js) | Tests for `node --test`. `detection.test.js` loads `fixtures/hidden-text.html` in headless Chromium through Playwright, injects `content.js`, and checks all seven techniques come back and nothing else does, that copy-visible-only text holds none of them, and that a clean 5,000-node page scans in under 2 seconds with no findings. `manifest.test.js` holds the permission list to `activeTab`, `scripting` and `storage` and fails on any network call under `src/extension/`. `package.test.js` runs the build and checks the store zip holds exactly the extension's files, `manifest.json` at its root, and the Firefox zip the same files with only the Gecko settings added; then it loads `dist/firefox/` into headless Firefox as a temporary add-on (no manifest warnings) and runs the fixture scan through Firefox's own `scripting.executeScript`. `store-kit.test.js` checks the store kit's summary matches the manifest, every permission has a justification, and the screenshots are 1280x800. `export.test.js` validates the Export findings file, from a fixture scan and from the demo's download, against the vendored suite schema. `storage.test.js` checks a scan keeps only capped snippets, tied to its tab, and no page text. |
 | [**📐 schemas/**](schemas/agent-inventory/v0.1.json) | The Agent Security Suite inventory schema v0.1, vendored unedited from `https://ai-automation-tools.dev/schemas/agent-inventory/v0.1.json`. The export follows it. |
-| [**⚙️ .github/workflows/**](.github/workflows/ci.yml) | CI: `npm ci`, lint, the tests (headless Chromium included) and the build, on every PR and every push to `main`. |
+| [**⚙️ .github/workflows/**](.github/workflows/ci.yml) | CI: `npm ci`, lint, the tests (headless Chromium and Firefox included) and the build, on every PR and every push to `main`. |
 | [**🛠️ skills/**](skills/cloakscan/SKILL.md) | An agent skill for driving CloakScan from any repo: install from source, run the detector against a page in headless Chromium, and read the findings and the export file. |
 | [**🔒 SECURITY.md**](SECURITY.md) | How to report a vulnerability privately. |
 | [**🛡️ PRIVACY.md**](PRIVACY.md) | The privacy policy: nothing collected, the last scan kept on the device, nothing sent. The Chrome Web Store listing will link it. |

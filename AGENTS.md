@@ -36,12 +36,18 @@ Full spec: `docs/product/spec.md`. Slice order: `docs/product/build-plan.md`. Wo
   hosts apart with its `inExtension` check.
 - `scripts/build.js` copies `src/extension/` to `dist/extension/` and zips it into
   `dist/cloakscan-<version>.zip` (a hand-written deflate zip, no dependency) for the store.
+  It writes the Firefox build beside it, `dist/firefox/` and `dist/cloakscan-firefox-<version>.zip`:
+  the same files, with `browser_specific_settings.gecko` (the add-on ID, Firefox 140 or newer,
+  no data collected) added to the manifest. That key lives only in the build, since Chrome
+  warns about it; `src/extension/manifest.json` stays Chrome-clean.
   `scripts/icons.js` redraws the committed PNGs in `src/extension/icons/`; run it by hand only when the icon changes.
   `scripts/store-screenshots.js` retakes the store screenshots in `docs/store/` from the demo;
   run it by hand when the popup or the demo changes.
 - Tests: `node:test` and `node:assert/strict`, files in `tests/*.test.js`. The detectors
   need real layout, so detection tests run in headless Chromium through Playwright, not
-  jsdom. No Jest, no Vitest.
+  jsdom. No Jest, no Vitest. `tests/package.test.js` also installs `dist/firefox/` into
+  headless Firefox as a temporary add-on over Firefox's remote debugging protocol (Playwright
+  can't load Firefox add-ons) and runs the fixture scan through the add-on.
 - Lint: ESLint 10 flat config. `src/**` is browser + webextensions script code;
   `scripts/`, `tests/` and the config are Node ESM.
 
@@ -122,7 +128,7 @@ load the extension. Refactors, tests and changes no user can notice need none.
 | Page | Covers |
 |:---|:---|
 | [`index.html`](https://cloakscan.ai-automation-tools.dev/docs/) | Introduction and the guide cards |
-| [`install.html`](https://cloakscan.ai-automation-tools.dev/docs/install.html) | The demo, building and loading unpacked, the example pages, updating and removing |
+| [`install.html`](https://cloakscan.ai-automation-tools.dev/docs/install.html) | The demo, building and loading unpacked in Chrome, loading the Firefox build as a temporary add-on, the example pages, updating and removing |
 | [`scan.html`](https://cloakscan.ai-automation-tools.dev/docs/scan.html) | Scan this page, the summary and findings list, the outlines and labels, Copy visible-only text, a reopened popup |
 | [`export.html`](https://cloakscan.ai-automation-tools.dev/docs/export.html) | Export findings (JSON): the file name and every field of the inventory document |
 | [`troubleshooting.html`](https://cloakscan.ai-automation-tools.dev/docs/troubleshooting.html) | Scan failed, a greyed-out Copy button, a forgotten scan, findings with no outline, misses and false positives |
