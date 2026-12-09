@@ -50,6 +50,12 @@ public at the MVP, and the listing work follows before Mike submits.
 
 Nothing below blocks go-live.
 
+### 🛡️ Baseline audit fixes (2026-12-09)
+
+- [ ] **Release workflow.** `.github/workflows/release.yml` runs on a `v*` tag: lint, test and build, then runs `npm run build` and attaches `dist/cloakscan-<version>.zip` and the Firefox zip plus a `SHA256SUMS` file to a GitHub release. Only that job gets `permissions: contents: write`; nothing is uploaded to a store yet. Done when `actionlint` passes and a `workflow_dispatch` dry run (no release created) builds the assets and the checksum file. *(ECC baseline audit, 2026-12-09)*
+- [ ] `small` **Check the store zip with a standard unzip.** `scripts/build.js` writes the zip with its own zip writer, and no test opens it with anything else. A CI step extracts it with Python's `zipfile` (or `unzip`) and diffs every file against the build output. Done when CI fails on a corrupted zip. *(ECC baseline audit, 2026-12-09)*
+- [ ] **First tagged release** (`v0.1.0`), whose zip is the one sent to the stores. *(ECC baseline audit, 2026-12-09)* 🔒 Needs owner
+
 ### 🛡️ Charter and upkeep
 
 - [x] `small` **Responsible use.** A README section: scan pages you're reading or own, CloakScan reports and never edits or blocks, findings can be false positives (ADR-003's known misses), and exported findings carry page text, so treat the file as you would the page. — done 2026-11-17: a Responsible use section in `README.md`, between What it detects and Quick start
